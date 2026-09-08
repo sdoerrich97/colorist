@@ -1,0 +1,31 @@
+\begin{table}[t]
+\caption{Dataset details. Imaging modality, color space (Color), number of classes (\# C), predefined data splits (Train / Val / Test), Imbalance Ratio ($\mathrm{IR} = \max_c(n_c) / \min_c(n_c)$), and Normalized Shannon Entropy ($H = -\frac{1}{\ln k}\sum_{c}P_c\ln P_c \in [0,1]$), both computed on the training split.}
+\label{tab:dataset_stats}
+    \centering
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular}{l l c r r r r}
+        \toprule
+        Dataset & Imaging Modality & Color & \# C & Train / Val / Test & IR & $H$ \\
+        \midrule
+        Camelyon17-WILDS~\cite{TODO} & H\&E Histopathology & RGB & 2 & $302,436$ / $34,904$ / $85,054$ & 1.00 & 1.0000 \\
+        EpiStr~\cite{TODO} & H\&E Histopathology & RGB & 2 & $8,337$ / $5,920$ / $1,376$ & 1.42 & 0.9783 \\
+        Peripheral Blood~\cite{TODO} & Blood Cell Microscopy & RGB & 13 & $44,930$ / $11,234$ / $18,339$ & 8.93 & 0.9270 \\
+        Bone Marrow~\cite{TODO} & Bone Marrow Cytology & RGB & 13 & $147,799$ / $18,365$ / $41,621$ & 717.50 & 0.8440 \\
+        Fitzpatrick17k~\cite{TODO} & Dermatoscopy & RGB & 3 & $7,755$ / $6,089$ / $2,168$ & 4.88 & 0.7422 \\
+        DDI~\cite{TODO} & Dermatoscopy & RGB & 2 & $208$ / $241$ / $207$ & 3.24 & 0.7876 \\
+        Retina~\cite{TODO} & Fundus Photography & RGB & 5 & $4,862$ / $455$ / $1,744$ & 5.22 & 0.8665 \\
+        PathMNIST~\cite{TODO} & Colon Pathology & RGB & 9 & $89,996$ / $10,004$ / $7,180$ & 1.63 & 0.9943 \\
+        ChestMNIST~\cite{TODO} & Chest X-Ray & Grayscale & 14 & $78,468$ / $11,219$ / $22,433$ & 96.62 & 0.8610 \\
+        DermaMNIST~\cite{TODO} & Dermatoscopy & RGB & 7 & $7,007$ / $1,003$ / $2,005$ & 58.66 & 0.5808 \\
+        OCTMNIST~\cite{TODO} & Retinal OCT & Grayscale & 4 & $97,477$ / $10,832$ / $1,000$ & 5.94 & 0.8361 \\
+        PneumoniaMNIST~\cite{TODO} & Chest X-Ray & Grayscale & 2 & $4,708$ / $524$ / $624$ & 2.88 & 0.8235 \\
+        RetinaMNIST~\cite{TODO} & Fundus Photography & RGB & 5 & $1,080$ / $120$ / $400$ & 7.36 & 0.8744 \\
+        BreastMNIST~\cite{TODO} & Breast Ultrasound & Grayscale & 2 & $546$ / $78$ / $156$ & 2.71 & 0.8404 \\
+        BloodMNIST~\cite{TODO} & Blood Cell Microscopy & RGB & 8 & $11,959$ / $1,712$ / $3,421$ & 2.74 & 0.9632 \\
+        TissueMNIST~\cite{TODO} & Kidney Cortex Microscopy & Grayscale & 8 & $165,466$ / $23,640$ / $47,280$ & 9.05 & 0.8675 \\
+        OrganAMNIST~\cite{TODO} & Abdominal CT & Grayscale & 11 & $34,561$ / $6,491$ / $17,778$ & 4.54 & 0.9568 \\
+        OrganCMNIST~\cite{TODO} & Abdominal CT & Grayscale & 11 & $12,975$ / $2,392$ / $8,216$ & 5.02 & 0.9496 \\
+        OrganSMNIST~\cite{TODO} & Abdominal CT & Grayscale & 11 & $13,932$ / $2,452$ / $8,827$ & 5.64 & 0.9314 \\
+        \bottomrule
+    \end{tabular}
+\end{table}

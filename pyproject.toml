@@ -1,0 +1,129 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "colorist-aug"
+version = "1.0.0"
+description = "Statistical color matching as a training-time data augmentation for domain generalization in medical image classification."
+# Supplied by setup.py, which rewrites the README's relative links to absolute
+# GitHub URLs so they resolve on the PyPI project page. Declared dynamic
+# because a static `readme` here would take precedence and the rewrite would
+# be silently ignored.
+dynamic = ["readme"]
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Sebastian Doerrich", email = "sebastian.doerrich@uni-bamberg.de" },
+]
+maintainers = [
+    { name = "Sebastian Doerrich", email = "sebastian.doerrich@uni-bamberg.de" },
+]
+keywords = [
+    "color-transfer",
+    "data-augmentation",
+    "domain-generalization",
+    "medical-image-analysis",
+    "computer-vision",
+    "pytorch",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+
+# Declared as compatible ranges so the package stays cleanly installable from
+# PyPI. Exact, hash-verified pins for reproducing the paper live in
+# requirements.txt, which is generated from uv.lock.
+dependencies = [
+    "torch>=2.9,<3",
+    "torchvision>=0.24,<0.25",
+    "numpy>=2.2,<2.3",
+    "Pillow>=12,<13",
+    "scikit-image>=0.23,<0.24",
+    "scipy>=1.10,<2",
+]
+
+[project.optional-dependencies]
+# Running the notebooks in examples/. Not needed to use the library.
+examples = [
+    "matplotlib>=3.8,<4",
+    "jupyter>=1.1,<2",
+]
+# Loading the published DenseNet121 checkpoints from HuggingFace. Imported
+# lazily so the base install stays light.
+weights = [
+    "timm>=1.0,<2",
+    "huggingface-hub>=0.26,<1",
+    "safetensors>=0.4,<1",
+]
+dev = [
+    "pytest>=7",
+    "pytest-cov>=4",
+    "ruff>=0.5",
+    "mypy>=1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/sdoerrich97/colorist"
+Repository = "https://github.com/sdoerrich97/colorist"
+Weights = "https://huggingface.co/sdoerrich97/colorist-densenet121-medical"
+Issues = "https://github.com/sdoerrich97/colorist/issues"
+
+[tool.setuptools]
+# Only the library ships in the wheel. experiments/, scripts/, examples/ and
+# tests/ are development and orchestration code and are deliberately excluded.
+packages = ["colorist"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+# The public-release block in .gitignore hides tests/ and scripts/ from the
+# published repo. They are still ours to lint, and ruff honours .gitignore by
+# default, which would silently drop them from the gate.
+respect-gitignore = false
+# Vendored third-party baselines are kept close to verbatim so they stay
+# comparable with upstream; linting them would mean rewriting other people's
+# code. They are isolated behind project-authored wrappers instead.
+extend-exclude = [
+    "experiments/reference_methods/style_transfer",
+    "experiments/reference_methods/photorealistic_color_transfer",
+    "experiments/reference_methods/medical_color_transfer",
+    "experiments/reference_methods/domainbed",
+    "experiments/reference_methods/sdg",
+    "experiments/reference_methods/future",
+    "examples",
+    # Parked exploratory work, kept for a possible future project. Not maintained,
+    # does not import as-is after the split, and excluded from the public repo;
+    # the entry is a no-op there and is kept for the internal tree.
+    "future-work",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+# channels=[0, 1, 2] as a default reads far better than None-plus-fixup for a
+# numeric API, and no code path mutates it.
+ignore = ["B006"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# The release gates are a pre-publish checklist, not a developer test: the arXiv
+# ones fail by design until the identifier is filled in, and a permanently red
+# suite trains people to ignore it. Run them with `pytest -m release`.
+addopts = "-q -m 'not release'"
+markers = [
+    "release: pre-publish gates. Must all pass before pushing to GitHub, PyPI or HuggingFace.",
+]
