@@ -1,0 +1,33 @@
+# Refresh only the project's Python source inside an already-built image.
+#
+# The full Dockerfile rebuilds the dependency set from requirements.txt, which
+# pins scikit-image==0.23.2. That release predates Python 3.13, so it has no
+# cp313 wheel and is always compiled from source; the build now fails in
+# pythran's headers against gcc 13. Fixing that is worth doing, but it is not
+# what a code change needs.
+#
+# More importantly, results computed by an image rebuilt from scratch are not
+# strictly comparable with those already in the tree: the dependency set can
+# move underneath them. Deriving from the working image changes the code and
+# nothing else, which is exactly the intent when the change is a bug fix to a
+# metric.
+#
+#   docker build -f docker/Dockerfile.code-refresh \
+#       --build-arg BASE=colorist:production \
+#       -t colorist:production-<date> .
+#
+# Run it by pointing the sweep drivers at the new tag:
+#   export COLORIST_IMAGE=colorist:production-<date>
+
+ARG BASE=colorist:production
+FROM ${BASE}
+
+WORKDIR /app
+
+COPY colorist/ /app/colorist/
+COPY experiments/ /app/experiments/
+COPY configs/ /app/configs/
+COPY pyproject.toml README.md /app/
+
+# Dependencies are already present and must not be re-resolved.
+RUN pip install --no-deps --no-build-isolation --force-reinstall .

@@ -1,0 +1,55 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "Colorist"
+abstract: >-
+  Statistical color matching repurposed as a training-time data augmentation for
+  photometric domain generalization in medical image classification. The transform
+  is a per-pixel affine map, so it preserves anatomical structure exactly, needs no
+  training and no GPU, and drops into a standard dataloader.
+type: software
+license: MIT
+repository-code: "https://github.com/sdoerrich97/colorist"
+url: "https://github.com/sdoerrich97/colorist"
+version: "1.0.1"
+keywords:
+  - domain generalization
+  - data augmentation
+  - color transfer
+  - medical image analysis
+  - sustainable AI
+
+# The people who wrote the CODE. This is deliberately not the paper's author
+# list, which is longer and lives in preferred-citation below. It matches the
+# LICENSE copyright line; keep the two in step.
+authors:
+  - family-names: "Doerrich"
+    given-names: "Sebastian"
+    affiliation: "xAILab Bamberg, University of Bamberg"
+    email: "sebastian.doerrich@uni-bamberg.de"
+
+# The paper. Cited as the arXiv preprint rather than the DEMI proceedings entry,
+# because that entry has no volume, pages or DOI yet and so resolves to nothing.
+# Swap in the proceedings entry once it exists; never a hybrid of the two.
+preferred-citation:
+  type: article
+  title: >-
+    Simple, Safe, and Overlooked: Reclaiming Sustainable Domain Generalization
+    with Statistical Color Matching
+  authors:
+    - family-names: "Doerrich"
+      given-names: "Sebastian"
+    - family-names: "Di Salvo"
+      given-names: "Francesco"
+    - family-names: "Rai"
+      given-names: "Shyam Nandan"
+    - family-names: "Lents"
+      given-names: "Marco"
+    - family-names: "Ledig"
+      given-names: "Christian"
+  year: 2026
+  journal: "arXiv"
+  url: "https://arxiv.org/abs/2608.18915"
+  identifiers:
+    - type: other
+      value: "arXiv:2608.18915"
+      description: "arXiv identifier"

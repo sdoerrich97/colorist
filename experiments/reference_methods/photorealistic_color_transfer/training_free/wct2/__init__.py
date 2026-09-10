@@ -1,0 +1,1 @@
+from experiments.reference_methods.photorealistic_color_transfer.training_free.wct2.method import WCT2Method

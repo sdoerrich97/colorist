@@ -1,0 +1,111 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+#  Usually these files are written by a python script from a template
+#  before PyInstaller builds the exe, so as to inject date/other infos into it.
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# idea folder
+../.idea
+
+# Weights & Biases
+wandb/
+
+# Visiual Studio Code
+.vscode/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Outputs
+/outputs/
+
+# Docker & Apptainer artifacts
+*.sif
+*.tar
+colorist-*.tar
+colorist-*.sif
+*-deployment.txt
+docker-compose.override.yml
+
+# Data directories (large files).
+# Anchored with a leading slash so these match only at the repository root.
+# Without the anchor they matched at any depth and silently excluded source
+# directories such as experiments/data/ and the vendored diffstyle models/.
+/data/
+/checkpoints/
+/results/
+/logs/
+/models/
+
+# Environment files (may contain secrets)
+.env
+.env.local
+*.pem
+*.key
+
+# Manuscript working area. Never publish: paper/*/overleaf-clone/.git/config
+# embeds a live Overleaf write token in the remote URL, and the folder also
+# holds reviews and unpublished PDFs.
+/paper/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# PyTorch model files (large)
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# Large compressed files
+*.zip
+*.tar.gz
+*.tgz
+*.rar
+
+# NFS silly-rename artifacts left behind by killed processes holding open files
+.nfs*
